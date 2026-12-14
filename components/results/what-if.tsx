@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { fetchWithRestore } from '@/lib/client-results';
 import type { WhatIfResult } from '@/lib/analysis/whatif';
 
 const MAX_SKILLS = 5;
@@ -60,7 +61,7 @@ export function WhatIf({
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch(`/api/analysis/${analysisId}/whatif`, {
+      const response = await fetchWithRestore(analysisId, `/api/analysis/${analysisId}/whatif`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ skillIds: selected, level }),

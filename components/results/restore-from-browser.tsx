@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
-import { recallResult } from '@/lib/client-results';
+import { restoreToServer } from '@/lib/client-results';
 
 /**
  * Shown instead of a 404 when the server has no record of this analysis (for example a
@@ -22,20 +22,17 @@ export function RestoreFromBrowser({ id }: { id: string }) {
 
   useEffect(() => {
     let cancelled = false;
+    // The restored copy lands on one serverless instance and the refresh can be served by
+    // another, so ask a few times. If the page renders, this component is unmounted.
     async function restore() {
-      const result = recallResult(id);
-      if (!result) return setState('missing');
-      try {
-        const response = await fetch('/api/analysis/restore', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ id, result }),
-        });
-        if (!response.ok) return !cancelled && setState('missing');
-        if (!cancelled) router.refresh();
-      } catch {
-        if (!cancelled) setState('missing');
+      for (let attempt = 0; attempt < 6; attempt += 1) {
+        if (cancelled) return;
+        if (!(await restoreToServer(id))) return setState('missing');
+        if (cancelled) return;
+        router.refresh();
+        await new Promise((resolve) => setTimeout(resolve, 2000));
       }
+      if (!cancelled) setState('missing');
     }
     void restore();
     return () => {

@@ -6,6 +6,7 @@ import { useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { fetchWithRestore } from '@/lib/client-results';
 import type { LearningPathResult } from '@/lib/ai/plan';
 
 /**
@@ -29,7 +30,7 @@ export function LearningPath({
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch(`/api/analysis/${analysisId}/path`, {
+      const response = await fetchWithRestore(analysisId, `/api/analysis/${analysisId}/path`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ locale: locale === 'bn' ? 'bn' : 'en' }),

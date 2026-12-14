@@ -39,3 +39,40 @@ export function forgetAllResults(): void {
     // nothing to clear
   }
 }
+
+/**
+ * Hands this browser's copy of a result back to the server (see /api/analysis/restore).
+ * Returns true when the server now has it (or already had it).
+ */
+export async function restoreToServer(id: string): Promise<boolean> {
+  const result = recallResult(id);
+  if (!result) return false;
+  try {
+    const response = await fetch('/api/analysis/restore', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ id, result }),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Calls an analysis endpoint; if the server answers 404 (a serverless instance that has
+ * not seen this analysis) it restores the browser's copy and tries again, a few times.
+ */
+export async function fetchWithRestore(
+  id: string,
+  input: RequestInfo | URL,
+  init?: RequestInit,
+  attempts = 3,
+): Promise<Response> {
+  let response = await fetch(input, init);
+  for (let attempt = 1; attempt < attempts && response.status === 404; attempt += 1) {
+    if (!(await restoreToServer(id))) break;
+    response = await fetch(input, init);
+  }
+  return response;
+}

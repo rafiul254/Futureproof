@@ -47,6 +47,38 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** Supabase rows belong to real auth users only; anonymous ids are not uuids. */
 const isRealUserId = (id: string | null): id is string => id !== null && UUID.test(id);
 
+
+/**
+ * Optional shared store for analyses. On a serverless host each instance has its own
+ * temp disk, so a result saved by one instance is invisible to the next request. When a
+ * Redis REST endpoint is configured (Vercel Marketplace Upstash sets KV_REST_API_URL and
+ * KV_REST_API_TOKEN) analyses are also kept there for a week. Without it nothing changes.
+ */
+const KV_TTL_SECONDS = 60 * 60 * 24 * 7;
+function kvConfig(): { url: string; token: string } | null {
+  const url = process.env['KV_REST_API_URL'] ?? process.env['UPSTASH_REDIS_REST_URL'];
+  const token = process.env['KV_REST_API_TOKEN'] ?? process.env['UPSTASH_REDIS_REST_TOKEN'];
+  return url && token ? { url: url.replace(/\/$/, ''), token } : null;
+}
+async function kvCommand(command: Array<string | number>): Promise<unknown> {
+  const config = kvConfig();
+  if (!config) return null;
+  try {
+    const response = await fetch(config.url, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${config.token}`, 'content-type': 'application/json' },
+      body: JSON.stringify(command),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!response.ok) return null;
+    return ((await response.json()) as { result?: unknown }).result ?? null;
+  } catch (error) {
+    console.warn('[store] shared store unavailable:', (error as Error).message);
+    return null;
+  }
+}
+const kvKey = (id: string) => `fp:analysis:${id.toLowerCase()}`;
+
 export interface StoredAnalysis {
   id: string;
   userId: string | null;
@@ -193,6 +225,7 @@ export async function saveAnalysis(input: {
   }
 
   await writeJson(analysisDir(), id, record);
+  if (UUID.test(id)) await kvCommand(['SET', kvKey(id), JSON.stringify(record), 'EX', KV_TTL_SECONDS]);
   return record;
 }
 
@@ -224,14 +257,105 @@ export async function getAnalysis(id: string): Promise<StoredAnalysis | null> {
     }
   }
 
-  return readJson<StoredAnalysis>(analysisDir(), id);
+  const local = await readJson<StoredAnalysis>(analysisDir(), id);
+  if (local || !UUID.test(id)) return local;
+  const shared = await kvCommand(['GET', kvKey(id)]);
+  if (typeof shared !== 'string') return null;
+  try {
+    return JSON.parse(shared) as StoredAnalysis;
+  } catch {
+    return null;
+  }
+}
+
+function rowToAnalysis(row: Record<string, unknown>): StoredAnalysis {
+  return {
+    id: row['id'] as string,
+    userId: (row['user_id'] as string) ?? null,
+    cvId: (row['cv_id'] as string) ?? null,
+    targetOccupationId: (row['target_occupation_id'] as string) ?? null,
+    score: (row['score'] as number) ?? null,
+    result: row['result_json'] as unknown as AnalysisResult,
+    createdAt: (row['created_at'] as string) ?? new Date().toISOString(),
+    isSample: false,
+  };
 }
 
 export async function listAnalyses(userId: string | null): Promise<StoredAnalysis[]> {
-  const local = await listJson<StoredAnalysis>(analysisDir());
-  return local
-    .filter((row) => (userId ? row.userId === userId : row.userId === null))
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const local = (await listJson<StoredAnalysis>(analysisDir())).filter((row) =>
+    userId ? row.userId === userId : row.userId === null,
+  );
+
+  // A signed-in user's durable history lives in the database (the local files
+  // may be gone on a serverless host). Merge, preferring the database copy.
+  const byId = new Map(local.map((row) => [row.id, row]));
+  if (isSupabaseConfigured() && isRealUserId(userId)) {
+    try {
+      const { createClient } = await import('@/lib/supabase/server');
+      const supabase = await createClient();
+      const { data } = await supabase
+        .from('analyses')
+        .select('id, user_id, cv_id, target_occupation_id, score, result_json, created_at')
+        .eq('user_id', userId as never)
+        .order('created_at', { ascending: false })
+        .limit(100);
+      for (const row of data ?? []) {
+        const mapped = rowToAnalysis(row as Record<string, unknown>);
+        byId.set(mapped.id, mapped);
+      }
+    } catch (error) {
+      console.warn('[store] analyses list failed:', error);
+    }
+  }
+
+  return [...byId.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+/**
+ * After sign-in: moves analyses made under the anonymous cookie into the account.
+ * Each one is copied to the database first, and only re-labelled locally once
+ * that worked, so a failed copy never loses a result. Returns how many moved.
+ */
+export async function claimAnonymousAnalyses(
+  anonymousId: string | null,
+  userId: string,
+): Promise<number> {
+  if (!anonymousId || !isRealUserId(userId)) return 0;
+
+  const rows = (await listJson<StoredAnalysis>(analysisDir())).filter(
+    (row) => row.userId === anonymousId,
+  );
+
+  let claimed = 0;
+  for (const row of rows) {
+    let stored = !isSupabaseConfigured();
+    if (isSupabaseConfigured()) {
+      try {
+        const { createClient } = await import('@/lib/supabase/server');
+        const supabase = await createClient();
+        const { error } = await supabase.from('analyses').upsert(
+          {
+            id: row.id,
+            user_id: userId,
+            cv_id: null,
+            target_occupation_id: row.targetOccupationId,
+            score: row.score,
+            result_json: row.result as unknown as never,
+          },
+          { onConflict: 'id' },
+        );
+        stored = !error;
+        if (error) console.warn('[store] claim failed for one analysis:', error.message);
+      } catch (error) {
+        console.warn('[store] claim failed:', error);
+      }
+    }
+    if (stored) {
+      await writeJson(analysisDir(), row.id, { ...row, userId });
+      claimed += 1;
+    }
+  }
+  return claimed;
 }
 
 /** Everything a user has ever given us, in one portable object. */
