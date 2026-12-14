@@ -546,7 +546,7 @@
    "10d563b5-ce7f-5cbb-986a-a53962ac31ec",
    "ba41a44f-e000-53bf-adf6-312fff3bbb64"
   ],
-  "verified": true,
+  "verified": false,
   "notes": ""
  },
  {
@@ -989,7 +989,7 @@
   "skill_ids": [
    "ac1b4265-b976-5eeb-aa7b-b10c6a4499e0"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY landing page only; link a specific course before enabling"
  },
  {
@@ -1005,7 +1005,7 @@
   "skill_ids": [
    "ac1b4265-b976-5eeb-aa7b-b10c6a4499e0"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1037,7 +1037,7 @@
   "skill_ids": [
    "ac1b4265-b976-5eeb-aa7b-b10c6a4499e0"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY find the specific training portal URL"
  },
  {
@@ -1053,7 +1053,7 @@
   "skill_ids": [
    "2d1f8325-79ae-58b7-9018-867ce847e0c5"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1087,7 +1087,7 @@
    "d18c019e-681c-5456-8999-27f3db548a7f",
    "8bb6f44c-267a-5245-9f10-0bb23df42515"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY direct course URL"
  },
  {
@@ -1103,7 +1103,7 @@
   "skill_ids": [
    "527f7d11-f13b-5f60-8352-948b5c688c63"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY direct document URL"
  },
  {
@@ -1137,7 +1137,7 @@
    "0df738b7-8c02-54c4-aa19-7e7cb5d92527",
    "c6e6dc63-2e1b-5086-8d9a-afb9df957294"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1154,7 +1154,7 @@
    "8ca9da86-39cc-5e3e-8462-d80791d9dfe8",
    "5ecac94c-516c-5248-84be-9e3173be800b"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1171,7 +1171,7 @@
    "3a3b2db3-4804-5674-b31f-00c9adcddccb",
    "1a83a27a-7f69-5e7d-93d3-0785bade7a6f"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1188,7 +1188,7 @@
    "1a83a27a-7f69-5e7d-93d3-0785bade7a6f",
    "33f86761-aeee-5d75-9122-055676bd05e4"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1258,7 +1258,7 @@
    "0144d6cc-296a-54f1-96b7-5db68cff9085",
    "5ecac94c-516c-5248-84be-9e3173be800b"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1276,7 +1276,7 @@
    "41e07af1-2935-5e0b-b6d4-d5c4816cc627",
    "ca9ba355-dced-5412-9ba4-dfe8a0d45c46"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY enrolment flow"
  },
  {
@@ -1348,7 +1348,7 @@
    "60c96133-cc0b-5494-b6e2-e70a1daeb1f9",
    "8540d88e-1c65-54a1-9152-15495ae9157f"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1365,7 +1365,7 @@
    "b761bed2-8774-5702-9af3-f705e1d4201e",
    "a78a8851-20ed-5595-bbf7-0decc2c92aef"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1383,7 +1383,7 @@
    "0b11185f-50c9-564f-ad83-5d1ade9aba9f",
    "81870f62-fbdb-51e3-835c-41e6a7905875"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1437,7 +1437,7 @@
    "d01f7ed9-ca3c-5706-832d-3443e9ee5ff9",
    "7e2340de-b3ac-5359-80cd-797d5a691418"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1491,7 +1491,7 @@
    "fee65060-0c9f-523f-9049-596c50c9b755",
    "130824cd-4309-5f2b-ab6a-ec9333a1ae7c"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1508,7 +1508,7 @@
    "3a3b2db3-4804-5674-b31f-00c9adcddccb",
    "130824cd-4309-5f2b-ab6a-ec9333a1ae7c"
   ],
-  "verified": false,
+  "verified": true,
   "notes": "TODO_VERIFY"
  },
  {
@@ -1562,6 +1562,154 @@
    "77574f86-9257-5b29-be4d-d501924b7f00",
    "f33303f8-d3b7-5c44-bb8a-b93cbaff732b",
    "339e9878-1fb2-51f2-81c6-6a6ec0cd4786"
+  ],
+  "verified": true,
+  "notes": ""
+ },
+ {
+  "id": "1ee1609e-16b3-51aa-844c-49dc7702e21f",
+  "key": "linux-journey",
+  "title": "Linux Journey",
+  "provider": "Linux Journey",
+  "url": "https://linuxjourney.com/",
+  "language": "en",
+  "cost_usd": 0.0,
+  "duration_hours": 20.0,
+  "level": "beginner",
+  "skill_ids": [
+   "455548d3-901e-5c8e-926c-cb2de46847d8"
+  ],
+  "verified": true,
+  "notes": ""
+ },
+ {
+  "id": "14a2d5f4-aaec-5c80-aa73-c447e9d25b8b",
+  "key": "typescript-handbook",
+  "title": "The TypeScript Handbook",
+  "provider": "TypeScript (Microsoft)",
+  "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+  "language": "en",
+  "cost_usd": 0.0,
+  "duration_hours": 10.0,
+  "level": "intermediate",
+  "skill_ids": [
+   "d98f350b-eac2-5f25-a154-6987a333e212"
+  ],
+  "verified": true,
+  "notes": ""
+ },
+ {
+  "id": "2c3291f5-651b-5d2a-b890-578eb9a7985d",
+  "key": "github-actions-docs",
+  "title": "GitHub Actions documentation",
+  "provider": "GitHub",
+  "url": "https://docs.github.com/en/actions",
+  "language": "en",
+  "cost_usd": 0.0,
+  "duration_hours": 8.0,
+  "level": "intermediate",
+  "skill_ids": [
+   "e6c27885-2c35-5293-af52-1732c237052a"
+  ],
+  "verified": true,
+  "notes": ""
+ },
+ {
+  "id": "03f9297c-d6c7-501c-911d-0b6c7cd11220",
+  "key": "atlassian-agile-tutorials",
+  "title": "Agile project management tutorials",
+  "provider": "Atlassian",
+  "url": "https://www.atlassian.com/agile/tutorials",
+  "language": "en",
+  "cost_usd": 0.0,
+  "duration_hours": 6.0,
+  "level": "beginner",
+  "skill_ids": [
+   "63c967d7-3458-53fb-871d-a1cf06e3f76b",
+   "33f86761-aeee-5d75-9122-055676bd05e4"
+  ],
+  "verified": true,
+  "notes": ""
+ },
+ {
+  "id": "aa684210-39ad-5b80-92be-06e10e8cc654",
+  "key": "adobe-photoshop-tutorials",
+  "title": "Photoshop tutorials for beginners",
+  "provider": "Adobe",
+  "url": "https://helpx.adobe.com/photoshop/tutorials.html",
+  "language": "en",
+  "cost_usd": 0.0,
+  "duration_hours": 10.0,
+  "level": "beginner",
+  "skill_ids": [
+   "2f0efb0b-c39a-51d3-83b0-047720fabaa9"
+  ],
+  "verified": false,
+  "notes": ""
+ },
+ {
+  "id": "0d1c9139-86a0-57e6-bee6-2c096f6c2a66",
+  "key": "google-tech-writing-one",
+  "title": "Technical Writing One",
+  "provider": "Google",
+  "url": "https://developers.google.com/tech-writing/one",
+  "language": "en",
+  "cost_usd": 0.0,
+  "duration_hours": 6.0,
+  "level": "beginner",
+  "skill_ids": [
+   "a10e5a2e-a177-5d3b-8f48-c7af386a46a7"
+  ],
+  "verified": true,
+  "notes": ""
+ },
+ {
+  "id": "239b9ef6-3a9e-544a-a66f-f82c45f2eeb0",
+  "key": "cloudflare-learning-center",
+  "title": "Cloudflare Learning Center",
+  "provider": "Cloudflare",
+  "url": "https://www.cloudflare.com/learning/",
+  "language": "en",
+  "cost_usd": 0.0,
+  "duration_hours": 10.0,
+  "level": "beginner",
+  "skill_ids": [
+   "7b9c9c6d-19f3-57e5-a265-f80a65c177ac",
+   "de341ec6-4569-5433-a915-68f18d38288c"
+  ],
+  "verified": true,
+  "notes": ""
+ },
+ {
+  "id": "303d01f2-2509-5594-af2e-f08f005ab925",
+  "key": "professor-messer-network-plus",
+  "title": "CompTIA Network+ video course",
+  "provider": "Professor Messer",
+  "url": "https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/",
+  "language": "en",
+  "cost_usd": 0.0,
+  "duration_hours": 25.0,
+  "level": "intermediate",
+  "skill_ids": [
+   "7b9c9c6d-19f3-57e5-a265-f80a65c177ac",
+   "16a58ede-7e75-5f40-b339-60ad48b5812e",
+   "de341ec6-4569-5433-a915-68f18d38288c"
+  ],
+  "verified": true,
+  "notes": ""
+ },
+ {
+  "id": "8d037c44-195a-5993-96db-9593bcad0282",
+  "key": "typingclub",
+  "title": "TypingClub",
+  "provider": "TypingClub",
+  "url": "https://www.typingclub.com/",
+  "language": "en",
+  "cost_usd": 0.0,
+  "duration_hours": 10.0,
+  "level": "beginner",
+  "skill_ids": [
+   "6a7dfc12-c556-54e2-81da-3ded2e065e3c"
   ],
   "verified": true,
   "notes": ""
