@@ -67,6 +67,7 @@ export const RATE_LIMITS = {
   ingest: { limit: 10, windowMs: 60_000 },
   analyze: { limit: 8, windowMs: 60_000 },
   path: { limit: 10, windowMs: 60_000 },
+  whatif: { limit: 30, windowMs: 60_000 },
   export: { limit: 5, windowMs: 60_000 },
   delete: { limit: 5, windowMs: 60_000 },
 } as const;

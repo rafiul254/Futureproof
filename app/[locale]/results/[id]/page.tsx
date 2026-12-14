@@ -11,6 +11,7 @@ import { QuadrantChart } from '@/components/results/quadrant-chart';
 import { ScoreGauge } from '@/components/results/score-gauge';
 import { SkillGraph } from '@/components/results/skill-graph';
 import { SkillTable } from '@/components/results/skill-table';
+import { WhatIf } from '@/components/results/what-if';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -194,6 +195,20 @@ export default async function ResultsPage({
           hint={result.target?.autoPicked ? t('gapsAuto') : undefined}
         >
           <GapList gap={result.gaps} />
+        </Section>
+      ) : null}
+
+      {/* 5b. What-if simulator */}
+      {result.gaps && result.gaps.gaps.length > 0 ? (
+        <Section title={t('whatIfTitle')}>
+          <WhatIf
+            analysisId={id}
+            candidates={result.gaps.gaps.slice(0, 6).map((item) => ({
+              skillId: item.skillId,
+              name: item.name,
+              nameBn: item.nameBn,
+            }))}
+          />
         </Section>
       ) : null}
 

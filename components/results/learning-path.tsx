@@ -1,7 +1,7 @@
 'use client';
 
 import { ExternalLink, Sparkles } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
@@ -20,6 +20,7 @@ export function LearningPath({
   initial: LearningPathResult | null;
 }) {
   const t = useTranslations('results');
+  const locale = useLocale();
   const [plan, setPlan] = useState<LearningPathResult | null>(initial);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +32,7 @@ export function LearningPath({
       const response = await fetch(`/api/analysis/${analysisId}/path`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ locale: 'en' }),
+        body: JSON.stringify({ locale: locale === 'bn' ? 'bn' : 'en' }),
       });
       const payload = (await response.json()) as LearningPathResult & { error?: string };
       if (!response.ok) throw new Error(payload.error ?? 'Failed');

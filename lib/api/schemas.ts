@@ -27,6 +27,11 @@ export const pathSchema = z.object({
   locale: z.enum(['en', 'bn']).default('bn'),
 });
 
+export const whatIfSchema = z.object({
+  skillIds: z.array(z.string().uuid()).min(1, 'Pick at least one skill.').max(5),
+  level: z.union([z.literal(1), z.literal(2)]).default(1),
+});
+
 export function firstIssue(error: z.ZodError): string {
   return error.issues[0]?.message ?? 'Invalid request.';
 }

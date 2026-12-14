@@ -16,7 +16,9 @@
     "settings": "Settings",
     "signIn": "Sign in",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "history": "My analyses",
+    "signOut": "Sign out"
   },
   "localeSwitcher": {
     "label": "Language",
@@ -169,6 +171,20 @@
     "pathHours": "{hours} h",
     "pathPractice": "Practice",
     "pathEmpty": "No verified courses match your gaps yet. New resources are added regularly.",
+    "whatIfTitle": "What if you learn these skills?",
+    "whatIfHint": "Pick up to 5 of your gap skills and see how your fit with the target role would change. It re-runs the same scoring code, with no AI involved.",
+    "whatIfPick": "Skills to add",
+    "whatIfLevelLabel": "Level you would reach",
+    "whatIfCalculate": "See what changes",
+    "whatIfCalculating": "Calculating…",
+    "whatIfFit": "Fit with {role}",
+    "whatIfOverall": "Overall score",
+    "whatIfNewSkills": "Where the new skills would sit",
+    "whatIfNotCounted": "Not enough data to count in the overall score yet",
+    "whatIfAverageNote": "The overall score is an average across your skills, so adding a skill that scores below your average can lower it. That does not make the skill a poor choice: check the role fit and where the skill sits.",
+    "whatIfDisclaimer": "A what-if estimate that assumes you reach the chosen level. It is not a prediction or a promise.",
+    "whatIfError": "Could not run the what-if. Please try again.",
+    "whatIfSelectOne": "Select at least one skill.",
     "pathSourceNote": "Planned by {source} from {count} verified courses.",
     "comingNextTitle": "Coming next",
     "comingNext1": "Verified skill passport with graded projects",
@@ -448,5 +464,34 @@
       "privacy": "Privacy policy",
       "mcpReadme": "MCP server README"
     }
+  },
+  "auth": {
+    "title": "Sign in",
+    "subtitle": "Save your analyses and open them again from any device.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "sendLink": "Email me a sign-in link",
+    "sending": "Sending…",
+    "sent": "Check your inbox. We sent a sign-in link to {email}.",
+    "google": "Continue with Google",
+    "or": "or",
+    "error": "Sign-in did not work. Please try again.",
+    "disabled": "Accounts are not switched on for this deployment yet. You can still use FutureProof without signing in.",
+    "note": "We use your email only to sign you in. Analyses you made before signing in are added to your account.",
+    "sendError": "Could not send the link. Check the address and try again."
+  },
+  "history": {
+    "title": "My analyses",
+    "subtitle": "Your saved results, newest first.",
+    "empty": "You have no saved analyses yet.",
+    "analyzeCta": "Analyze a profile",
+    "signInPrompt": "Sign in to keep your analyses across devices.",
+    "signInCta": "Sign in",
+    "localOnly": "These results are tied to this browser only. Sign in to keep them.",
+    "score": "Score",
+    "target": "Target role",
+    "sample": "Sample",
+    "noScore": "No score",
+    "open": "Open"
   }
 }
